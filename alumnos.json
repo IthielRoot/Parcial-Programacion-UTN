@@ -1,0 +1,10 @@
+{
+    "1409": {
+        "nombre": "Guantes de Boxeo",
+        "categoria": "Deportes",
+        "precio": 25.0,
+        "stock": 5,
+        "stock_minimo": 2,
+        "proveedor": "Picante Club Fighting"
+    }
+}
