@@ -1,3 +1,41 @@
+def es_numero_entero(cadena: str) -> bool:
+    """
+    Analiza un string caracter por caracter para verificar si representa
+    un numero entero valido, evitando errores de casteo manuales.
+
+    args:
+        cadena (str): El texto ingresado por el usuario a validar.
+
+    returns:
+        bool: True si la cadena contiene solo digitos numericos, False en caso contrario.
+    """
+    if not cadena:
+        return False
+    return cadena.isdigit()
+
+
+def es_numero_flotante(cadena: str) -> bool:
+    """
+    Valida de forma analitica si un string puede convertirse a float,
+    controlando que posea solo digitos y como maximo un unico punto decimal.
+
+    args:
+        cadena (str): El texto ingresado por el usuario a validar.
+
+    returns:
+        bool: True si la cadena cumple el formato de numero real, False si es invalida.
+    """
+    if not cadena:
+        return False
+    puntos = 0
+    for caracter in cadena:
+        if caracter == '.':
+            puntos += 1
+        elif not caracter.isdigit():
+            return False
+    return puntos <= 1
+
+
 def demostracion_parte_c_control_flujo() -> None:
     """
     Demuestra tecnicamente como el sistema analiza cadenas sin romper el programa.
@@ -12,8 +50,6 @@ def demostracion_parte_c_control_flujo() -> None:
     
     entrada_rompe_float = "150.5.2"
     entrada_con_letras = "45a0"
-    
-    from PARCIAL_PROGRAMACION.validaciones import es_numero_flotante, es_numero_entero
     
     print(f"¿Es '{entrada_rompe_float}' un flotante válido?: {es_numero_flotante(entrada_rompe_float)}")
     print(f"¿Es '{entrada_con_letras}' un entero válido?: {es_numero_entero(entrada_con_letras)}")
